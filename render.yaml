@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: alhor-smm-panel
+    env: node
+    buildCommand: pnpm install && pnpm run build
+    startCommand: node dist/index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VITE_ADMIN_PIN
+        sync: false
+      - key: OAUTH_SERVER_URL
+        value: https://api.manus.im
+      - key: VITE_OAUTH_PORTAL_URL
+        value: https://manus.im
+      - key: VITE_APP_ID
+        sync: false
